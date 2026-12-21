@@ -10,7 +10,7 @@ An AI Agent is an intelligent system that understands instructions, makes decisi
 ## 3. AI, ML, DL and GenAI
 ## AI, ML, DL and GenAI Diagram
 
-![AI ML DL GenAI Diagram](ai-ml-dl-genai.jpg)
+![AI ML DL GenAI Diagram](../ai-ml-dl-genai.jpg)
 
 ### Artificial Intelligence (AI)
 - Chess-playing system
