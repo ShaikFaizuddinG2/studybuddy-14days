@@ -33,3 +33,11 @@ Learn how to connect an LLM using LangChain and understand system messages and m
 - .env.example
 - .gitignore
 - requirements.txt
+
+  ## Temperature Experiment
+
+Attempted to compare temperature values 0 and 1.
+
+However, the selected Gemini 3.5 Flash-Lite model uses fixed sampling defaults and ignores custom temperature values.
+
+**Learning:** Model parameters depend on the capabilities and restrictions of the selected LLM. Not every model supports temperature customization.
