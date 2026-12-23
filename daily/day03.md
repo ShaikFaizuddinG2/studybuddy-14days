@@ -32,6 +32,18 @@ Question: Explain Artificial Intelligence with an example.
 - Ollama demonstrated local model execution without relying on a cloud API.
 - Different system prompts influenced response style and answer quality.
 
+## Provider Integration
+
+Updated llm.py to support three LLM providers:
+
+Gemini – Google Gemini API
+
+Groq – GPT-OSS 120B
+
+Ollama – Llama 3.2 (local model)
+
+The provider can be selected by changing the LLM_PROVIDER variable in the .env file.
+
 ## Conclusion
 
 The experiment demonstrated how different LLM providers and model sizes affect response time and answer quality. Groq models delivered faster responses in our tests, while Ollama provided a local execution option.
