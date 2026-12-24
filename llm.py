@@ -45,27 +45,19 @@ elif PROVIDER == "ollama":
 else:
     raise ValueError("Invalid LLM_PROVIDER. Choose gemini, groq, or ollama.")
 
-# Define messages
-messages = [
-    SystemMessage(
-        content="You are StudyBuddy, a helpful AI learning assistant."
-    ),
-    HumanMessage(
-        content="Explain Machine Learning in simple words with a real-world example."
-    )
-]
+if __name__ == "__main__":
+    messages = [
+        SystemMessage(
+            content="You are StudyBuddy, a helpful AI learning assistant."
+        ),
+        HumanMessage(
+            content="Explain Machine Learning in simple words with a real-world example."
+        )
+    ]
 
-# Make LLM call
-print(f"Sending request to {PROVIDER.upper()}...")
+    print(f"Sending request to {PROVIDER.upper()}...")
 
-response = llm.invoke(messages)
+    response = llm.invoke(messages)
 
-# Display response
-print("\nStudyBuddy Response:")
-
-if isinstance(response.content, list):
-    for item in response.content:
-        if isinstance(item, dict) and item.get("type") == "text":
-            print(item["text"])
-else:
+    print("\nStudyBuddy Response:")
     print(response.content)
