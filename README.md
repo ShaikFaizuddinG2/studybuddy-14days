@@ -45,6 +45,22 @@ The provider can be switched using the `LLM_PROVIDER` environment variable.
 
 *Results are based on our experimental tests using three different system prompts.*
 
+## Day 4 –
+
+Explored LangChain Chains and LCEL.
+
+Created explain_chain to explain topics at a selected learning level.
+
+Created study_chain to convert explanations into three revision points.
+
+Used ChatPromptTemplate to separate prompts from chain logic.
+
+Implemented two-step workflows.
+
+Tested individual inputs using .invoke().
+
+Executed multiple topics using .batch().
+
 ## 📂 Project Structure
 
 ```text
@@ -66,7 +82,7 @@ studybuddy-14days/
 
 ## 🚀 Current Progress
 
-The initial foundation of StudyBuddy is being developed through hands-on experiments with different LLMs, prompt engineering, and multi-provider integration.
+The initial foundation of StudyBuddy is being developed through hands-on experiments with different LLMs, prompt engineering, multi-provider integration and  Chains and Workflows.
 
 More features and improvements will be added throughout the 14-day challenge.
 
