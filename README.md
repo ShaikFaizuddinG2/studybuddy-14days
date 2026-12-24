@@ -45,7 +45,7 @@ The provider can be switched using the `LLM_PROVIDER` environment variable.
 
 *Results are based on our experimental tests using three different system prompts.*
 
-## Day 4 –
+## Day 4 –  Chains and Workflows
 
 Explored LangChain Chains and LCEL.
 
