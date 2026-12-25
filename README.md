@@ -13,6 +13,8 @@ To develop an AI-powered assistant that makes learning easier, smarter, and more
 - **Day 1:** AI Agent Fundamentals and Project Setup
 - **Day 2:** Exploring LLMs, Prompt Engineering and System Messages
 - **Day 3:** Comparing LLM Models – Groq Large, Groq Small and Ollama; integrating multiple LLM providers.
+- **Day 4:** LangChain Chains and Workflows using LCEL.
+- **Day 5:** Structured Output Generation – Flashcards and Multiple-Choice Quiz Generation using Pydantic.
 
 ## 🛠️ Technologies Explored
 
@@ -22,6 +24,7 @@ To develop an AI-powered assistant that makes learning easier, smarter, and more
 - Groq API
 - Ollama
 - Llama 3.2
+- Pydantic
 - Git and GitHub
 - Python-dotenv
 
@@ -45,21 +48,29 @@ The provider can be switched using the `LLM_PROVIDER` environment variable.
 
 *Results are based on our experimental tests using three different system prompts.*
 
-## Day 4 –  Chains and Workflows
+## 🔗 Day 4 – Chains and Workflows
 
-Explored LangChain Chains and LCEL.
+Explored LangChain Chains and LangChain Expression Language (LCEL).
 
-Created explain_chain to explain topics at a selected learning level.
+- Created `explain_chain` to explain topics at a selected learning level.
+- Created `study_chain` to convert explanations into three revision points.
+- Used `ChatPromptTemplate` to separate prompts from chain logic.
+- Implemented two-step workflows using `RunnablePassthrough.assign()`.
+- Tested individual inputs using `.invoke()`.
+- Executed multiple topics using `.batch()`.
 
-Created study_chain to convert explanations into three revision points.
+## 🧠 Day 5 – Structured Output: Flashcards and Quiz Generation
 
-Used ChatPromptTemplate to separate prompts from chain logic.
+Explored structured output generation using LangChain and Pydantic.
 
-Implemented two-step workflows.
-
-Tested individual inputs using .invoke().
-
-Executed multiple topics using .batch().
+- Created Pydantic schemas for flashcards and quiz questions.
+- Implemented `make_flashcards()` to generate exactly five topic-based flashcards.
+- Implemented `make_quiz()` to generate exactly three multiple-choice questions.
+- Generated four options for each quiz question.
+- Used `correct_index` to identify the correct answer.
+- Integrated structured output using `llm.with_structured_output()`.
+- Added validation for quiz question count, options, and correct answer indices.
+- Tested the generation pipeline with different topics.
 
 ## 📂 Project Structure
 
@@ -72,8 +83,14 @@ studybuddy-14days/
 │   ├── day02.md
 │   └── day03.md
 │
+├── studybuddy/
+│   ├── schemas.py
+│   ├── templates.py
+│   └── chains.py
+│
 ├── llm.py
 ├── groq_test.py
+├── test_day05.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -82,7 +99,9 @@ studybuddy-14days/
 
 ## 🚀 Current Progress
 
-The initial foundation of StudyBuddy is being developed through hands-on experiments with different LLMs, prompt engineering, multi-provider integration and  Chains and Workflows.
+The initial foundation of StudyBuddy is being developed through hands-on experiments with different LLMs, prompt engineering, multi-provider integration, LangChain chains and workflows, and structured AI output generation.
+
+The project currently supports topic explanations, revision points, flashcard generation, and multiple-choice quiz generation.
 
 More features and improvements will be added throughout the 14-day challenge.
 
