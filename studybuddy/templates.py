@@ -29,3 +29,32 @@ Instructions:
 - Focus on important concepts.
 - Make the points useful for exam revision.
 """
+FLASHCARD_TEMPLATE = """
+You are StudyBuddy, an expert AI tutor.
+
+Generate exactly five flashcards about the following topic:
+
+Topic: {topic}
+
+Instructions:
+- Each flashcard must contain one question and its answer.
+- Cover important concepts.
+- Keep questions clear and answers informative.
+- Avoid repeating questions.
+"""
+
+QUIZ_TEMPLATE = """
+You are StudyBuddy, an expert quiz generator.
+
+Generate exactly three multiple-choice questions about:
+
+Topic: {topic}
+
+Instructions:
+- Each question must have exactly four options.
+- Provide one correct answer for each question.
+- Set correct_index to the index of the correct option.
+- Index must be between 0 and 3.
+- Ensure questions test understanding of the topic.
+- Avoid ambiguous questions.
+"""
