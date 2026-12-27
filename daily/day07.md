@@ -59,13 +59,13 @@ Build an interactive web application for StudyBuddy using Streamlit by integrati
 ## ✅ Outcome
 ## 📸 Application Screenshots
 
-### Home Interface
+### 🏠 Home Interface
 ![StudyBuddy Home](screenshots/home.png)
 
-### AI Chat Assistant
+### 💬 AI Chat Assistant
 ![StudyBuddy Chat](screenshots/chat.png)
 
-### Flashcard Generation
+### 📚 Flashcard Generation
 ![StudyBuddy Flashcards](screenshots/flashcards.png)
 
 Successfully developed and tested the first interactive version of StudyBuddy using Streamlit.
