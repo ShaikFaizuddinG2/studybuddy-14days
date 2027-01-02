@@ -1,0 +1,193 @@
+{
+  "name": "StudyBuddy - AI Wikipedia Summarizer",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ff401c12-2ec9-415b-b42d-fdbae0a41fdf",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Artificial_intelligence",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "StudyBuddy/1.0 (faizuddinshaik45@gmail.com)"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "359a8c52-fdfb-4995-a75f-0921be16fb57",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        112
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "summary",
+              "value": "={{ $json.extract }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a4c3f980-cffa-4187-881b-c9c9855bc810",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ \"You are StudyBuddy, an AI learning assistant. Read the following Wikipedia content about \" + $json.title + \":\\n\\n\" + $json.summary + \"\\n\\nConvert this information into exactly 3 simple, informative bullet points. Use beginner-friendly English and make the explanation useful for students.\" }}",
+        "batching": {}
+      },
+      "id": "d6e55778-633f-476f-b378-ac4d68da49d1",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "id": "bd7dfd1a-70ef-40c4-bd73-9b2faee5b147",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        752,
+        336
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "oHhqBbIm9dZcwwen",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const original = String(item.json.text ?? '');\n  const bullets = original\n    .split('\\n')\n    .map((line) => line.trim())\n    .filter((line) => /^([-*\\u2022]|\\d+[.)])\\s+/.test(line))\n    .map((line) => line.replace(/^([-*\\u2022]|\\d+[.)])\\s+/, '').trim())\n    .slice(0, 3);\n  bullets.forEach((bullet, i) => {\n    out.push({ json: { bulletNumber: i + 1, bullet, originalText: original } });\n  });\n}\nreturn out;"
+      },
+      "id": "d14ebcdb-f463-447c-86a1-c6b3fa722b8d",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        112
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fbec6eff-e85b-4954-b2e5-5fb87c3085cf",
+  "meta": {
+    "instanceId": "cfd142905fa2b7d46c1874c77606d94aec0a0a978b159012546f1af1363d1f17"
+  },
+  "nodeGroups": [],
+  "id": "G8GBKgrATQ6zDxIo",
+  "tags": []
+}
