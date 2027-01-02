@@ -1,0 +1,202 @@
+{
+  "name": "Study Buddy Agent Day13",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "6a47603d-f766-4f8e-987d-3f687e2f1e73",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "1fb7a13b-27d3-4428-8e9b-af4b21bfe350"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Study Buddy, a helpful study assistant. Use the wikipedia_summary tool (pass an exact article title) for factual research and the Calculator tool for any mathematical calculations."
+        }
+      },
+      "id": "4914bb8f-32df-4a5d-a21c-a7f0b2629c3c",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        352,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "id": "06f56781-3ef5-4338-96b1-73089f1209ad",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        224,
+        336
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "oHhqBbIm9dZcwwen",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "29b91ba1-3db5-411d-81a6-ed727cb594db",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/w/api.php",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "query"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "prop",
+              "value": "extracts"
+            },
+            {
+              "name": "exintro",
+              "value": "1"
+            },
+            {
+              "name": "explaintext",
+              "value": "1"
+            },
+            {
+              "name": "redirects",
+              "value": "1"
+            },
+            {
+              "name": "titles",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('title', 'Wikipedia article title, e.g. Eiffel Tower') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "StudyBuddy/1.0 (faizuddinshaik45@gmail.com)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "94eecd11-fa04-48eb-838f-6028e9e25ac1",
+      "name": "wikipedia_summary",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        336
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "323c52e6-2fe7-4afa-9207-cee012c79581",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        608,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wikipedia_summary": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "54bf1265-1579-4fc8-aaa5-b5ad49be4aa3",
+  "meta": {
+    "instanceId": "cfd142905fa2b7d46c1874c77606d94aec0a0a978b159012546f1af1363d1f17"
+  },
+  "nodeGroups": [],
+  "id": "rI3usaDpcaMp8uXu",
+  "tags": []
+}
